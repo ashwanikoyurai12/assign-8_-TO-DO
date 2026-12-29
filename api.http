@@ -1,0 +1,54 @@
+@baseUrl = http://localhost:5000
+@taskId = REPLACE_WITH_TASK_ID
+
+### Health check
+GET {{baseUrl}}/api/health
+
+### 1. CREATE task
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Prepare API documentation",
+  "description": "Write endpoint descriptions and examples",
+  "isCompleted": false,
+  "dueDate": "2027-01-15"
+}
+
+### 2. READ ALL tasks
+GET {{baseUrl}}/api/tasks
+
+### READ filtered tasks
+GET {{baseUrl}}/api/tasks?completed=true
+
+### 3. READ ONE task
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### 4. UPDATE task (PUT)
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Complete API documentation",
+  "description": "Documentation reviewed",
+  "isCompleted": true
+}
+
+### UPDATE task (PATCH)
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": false
+}
+
+### 5. DELETE task
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
+
+### Validation check: missing title should return 400
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "description": "This request should fail"
+}
